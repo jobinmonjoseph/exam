@@ -1,0 +1,25 @@
+from rest_framework import serializers
+
+from . models import Profile
+
+class RegisterSerializer(serializers.ModelSerializer):
+
+    password = serializers.CharField(write_only=True)
+
+    class Meta:
+
+        model = Profile
+
+        fields = ['username','email','password','phone']
+
+    def create(self, validated_data):
+
+        user = Profile.objects.create_user(
+            username = validated_data['username'],
+            email=validated_data['email'],
+            password=validated_data['password'],
+            phone=validated_data.get('phone','')
+        )
+
+        return user
+        

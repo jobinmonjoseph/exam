@@ -1,0 +1,84 @@
+### list product details
+
+GET http://127.0.0.1:8000/api/products/
+
+### create product
+
+POST http://127.0.0.1:8000/api/products/
+Content-Type: application/json
+
+{
+    "product_name":"mouse",
+    "product_code":101,
+    "category":"hardware",
+    "price":300,
+    "stock_quantity":3
+
+}
+###
+POST http://127.0.0.1:8000/api/products/
+Content-Type: application/json
+
+{
+    "product_name":"keyboard",
+    "product_code":102,
+    "category":"hardware",
+    "price":650,
+    "stock_quantity":10
+
+}
+
+### list product details
+
+GET http://127.0.0.1:8000/api/products/
+
+
+### update product
+
+PATCH http://127.0.0.1:8000/api/products/1/
+Content-Type: application/json
+
+{
+    "price":980
+}
+
+### Delete product
+
+DELETE http://127.0.0.1:8000/api/products/1/
+
+### register user
+
+POST http://127.0.0.1:8000/api/auth/register/
+Content-Type: application/json
+
+{
+    "username":"jobin",
+    "email":"jobin@gamil.com",
+    "password":"Jobin@123",
+    "phone":"9584627461"
+}
+
+###jwt login
+
+POST http://127.0.0.1:8000/api/token/
+Content-Type: application/json
+
+{
+    "username":"jobin",
+    "password":"Jobin@123"
+}
+
+###get all books
+
+GET http://127.0.0.1:8000/api/products/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MjgyMDk3LCJpYXQiOjE3OTYxOTU2OTcsImp0aSI6ImE0N2E5YTM3MzlmMjQ5NWE5ZDc3YjJjNzMwNWNjODMzIiwidXNlcl9pZCI6IjEifQ.-NYZm2AqRZYyH2gwhdi04mBmPoEXXxVPdPA7DRGHW90
+
+### update price 
+PATCH  http://127.0.0.1:8000/api/products/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2MjgyMDk3LCJpYXQiOjE3OTYxOTU2OTcsImp0aSI6ImE0N2E5YTM3MzlmMjQ5NWE5ZDc3YjJjNzMwNWNjODMzIiwidXNlcl9pZCI6IjEifQ.-NYZm2AqRZYyH2gwhdi04mBmPoEXXxVPdPA7DRGHW90
+Content-Type: application/json
+
+{
+    "price":500
+}
+
